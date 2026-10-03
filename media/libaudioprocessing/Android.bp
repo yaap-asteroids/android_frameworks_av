@@ -1,0 +1,126 @@
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "frameworks_av_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    default_applicable_licenses: ["frameworks_av_license"],
+}
+
+cc_defaults {
+    name: "libaudioprocessing_defaults_common",
+    export_include_dirs: ["include"],
+    // go/keep-sorted start
+    shared_libs: [
+        "com.android.media.audioserver-aconfig-cc",
+        "libaudioutils",
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+    // go/keep-sorted end
+
+    cflags: [
+        // uncomment to disable NEON on architectures that actually do support NEON, for benchmarking
+        // "-DUSE_NEON=false",
+    ],
+
+    arch: {
+        x86: {
+            avx2: {
+                cflags: [
+                    "-mavx2",
+                    "-mfma",
+                ],
+            },
+        },
+        x86_64: {
+            avx2: {
+                cflags: [
+                    "-mavx2",
+                    "-mfma",
+                ],
+            },
+        },
+    },
+}
+
+cc_defaults {
+    name: "libaudioprocessing_defaults",
+    defaults: ["libaudioprocessing_defaults_common"],
+    header_libs: ["libaudioclient_headers"],
+}
+
+cc_defaults {
+    name: "libaudioprocessing_defaults_system",
+    defaults: ["libaudioprocessing_defaults_common"],
+    header_libs: ["libaudioclient_headers_system"],
+}
+
+cc_library_shared {
+    name: "libaudioprocessing",
+    defaults: ["libaudioprocessing_defaults_system"],
+
+    srcs: [
+        "AudioMixer.cpp",
+        "BufferProviders.cpp",
+        "RecordBufferConverter.cpp",
+    ],
+
+    header_libs: [
+        "libaudiohal_headers_system",
+        "libbase_headers",
+        "libmedia_headers",
+    ],
+
+    shared_libs: [
+        "libaudiohal",
+        "libsonic",
+        "libvibrator",
+    ],
+
+    whole_static_libs: ["libaudioprocessing_base_system"],
+
+    export_shared_lib_headers: [
+        "libvibrator",
+    ],
+}
+
+filegroup {
+    name: "libaudioprocessing_base_files",
+    srcs: [
+        "AudioMixerBase.cpp",
+        "AudioResampler.cpp",
+        "AudioResamplerCubic.cpp",
+        "AudioResamplerDyn.cpp",
+        "AudioResamplerSinc.cpp",
+    ],
+}
+
+cc_library_static {
+    name: "libaudioprocessing_base",
+    defaults: ["libaudioprocessing_defaults"],
+    vendor: true,
+    host_supported: false,
+
+    srcs: [":libaudioprocessing_base_files"],
+
+    arch: {
+        arm: {
+            instruction_set: "arm",
+        },
+    },
+}
+
+cc_library_static {
+    name: "libaudioprocessing_base_system",
+    defaults: ["libaudioprocessing_defaults_system"],
+
+    srcs: [":libaudioprocessing_base_files"],
+
+    arch: {
+        arm: {
+            instruction_set: "arm",
+        },
+    },
+}

@@ -1,0 +1,38 @@
+package {
+    default_team: "trendy_team_android_media_audio_framework",
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "frameworks_av_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    default_applicable_licenses: ["frameworks_av_license"],
+}
+
+cc_test {
+    name: "audiopolicy_engineconfig_tests",
+
+    defaults: [
+        "system_android_media_audio_common_types_cpp_shared",
+    ],
+
+    shared_libs: [
+        "audiopolicy-aidl-cpp",
+        "libaudio_aidl_conversion_common_cpp_system",
+        "libaudiopolicycomponents",
+        "libbase",
+        "liblog",
+        "libmedia_helper",
+        "libutils",
+        "libxml2",
+    ],
+    static_libs: [
+        "libaudiopolicyengine_config",
+        "libaudiopolicy_tests_aidl_helper",
+    ],
+
+    srcs: ["engineconfig_tests.cpp"],
+
+    data: [":audiopolicy_engineconfig_files"],
+
+    test_suites: ["device-tests"],
+}

@@ -1,0 +1,356 @@
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "frameworks_av_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    default_applicable_licenses: ["frameworks_av_license"],
+}
+
+cc_defaults {
+    name: "audio_aidl_conversion_common_util_default",
+    double_loadable: true,
+    min_sdk_version: "29",
+    export_include_dirs: [
+        "include",
+    ],
+    header_libs: [
+        "libbase_headers",
+        "liberror_headers",
+    ],
+    export_header_lib_headers: [
+        "libbase_headers",
+        "liberror_headers",
+    ],
+    apex_available: [
+        "//apex_available:platform",
+        "com.android.bt",
+        "com.android.media",
+        "com.android.media.swcodec",
+    ],
+    target: {
+        darwin: {
+            enabled: false,
+        },
+    },
+}
+
+// This is intended for clients needing to include AidlConversionUtil.h, without extra dependencies.
+cc_library_headers {
+    name: "libaudio_aidl_conversion_common_util_cpp",
+    defaults: [
+        "audio_aidl_conversion_common_util_default",
+    ],
+    host_supported: true,
+    vendor_available: true,
+}
+
+cc_library_headers {
+    name: "libaudio_aidl_conversion_common_util_ndk",
+    defaults: [
+        "audio_aidl_conversion_common_util_default",
+    ],
+    host_supported: true,
+    vendor_available: true,
+    cflags: [
+        "-DBACKEND_NDK",
+    ],
+}
+
+cc_defaults {
+    name: "audio_aidl_conversion_common_default_cpp",
+    shared_libs: [
+        "framework-permission-aidl-cpp",
+        "libbinder",
+        "libshmemcompat",
+        "shared-file-region-aidl-cpp",
+    ],
+    export_shared_lib_headers: [
+        "shared-file-region-aidl-cpp",
+    ],
+}
+
+cc_defaults {
+    name: "audio_aidl_conversion_common_default",
+    export_include_dirs: ["include"],
+    double_loadable: true,
+    header_libs: [
+        "libaudio_system_headers",
+        "libhardware_headers",
+        "libstagefright_foundation_headers",
+    ],
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libstagefright_foundation",
+        "libutils",
+    ],
+    export_shared_lib_headers: [
+        "libbase",
+    ],
+    sanitize: {
+        misc_undefined: [
+            "signed-integer-overflow",
+            "unsigned-integer-overflow",
+        ],
+    },
+    target: {
+        darwin: {
+            enabled: false,
+        },
+    },
+}
+
+/**
+ * Only AIDL CPP backend conversion supported.
+ */
+cc_defaults {
+    name: "libaudio_aidl_conversion_common_cpp-defaults",
+    srcs: [
+        "AidlConversionCppNdk.cpp",
+    ],
+    header_libs: [
+        "libaudio_aidl_conversion_common_util_cpp",
+    ],
+    export_header_lib_headers: [
+        "libaudio_aidl_conversion_common_util_cpp",
+    ],
+    defaults: [
+        "audio_aidl_conversion_common_default",
+        "audio_aidl_conversion_common_default_cpp",
+    ],
+    min_sdk_version: "29",
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_common_cpp",
+    defaults: [
+        "libaudio_aidl_conversion_common_cpp-defaults",
+        "latest_android_media_audio_common_types_cpp_export_shared",
+    ],
+    vendor: true,
+    host_supported: false,
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_common_cpp_system",
+    defaults: [
+        "libaudio_aidl_conversion_common_cpp-defaults",
+        "system_android_media_audio_common_types_cpp_export_shared",
+    ],
+    vendor_available: false,
+    host_supported: true,
+}
+
+/**
+ * Only AIDL NDK backend conversion supported.
+ */
+cc_defaults {
+    name: "libaudio_aidl_conversion_common_ndk-defaults",
+    srcs: [
+        "AidlConversionCppNdk.cpp",
+        "AidlConversionNdk.cpp",
+    ],
+    header_libs: [
+        "libaudio_aidl_conversion_common_util_ndk",
+    ],
+    export_header_lib_headers: [
+        "libaudio_aidl_conversion_common_util_ndk",
+    ],
+    defaults: [
+        "audio_aidl_conversion_common_default",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+    ],
+    cflags: [
+        "-DBACKEND_NDK",
+    ],
+    min_sdk_version: "31", //AParcelableHolder has been introduced in 31
+}
+
+/**
+ * Only including AIDL core HAL conversion.
+ */
+cc_library {
+    name: "libaudio_aidl_conversion_common_ndk",
+    defaults: [
+        "libaudio_aidl_conversion_common_ndk-defaults",
+        "latest_android_hardware_audio_common_ndk_shared",
+        "latest_android_media_audio_common_types_ndk_shared",
+    ],
+    static_libs: [
+        "libaudioaidlcommon",
+    ],
+    vendor: true,
+    host_supported: false,
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_common_ndk_system",
+    defaults: [
+        "libaudio_aidl_conversion_common_ndk-defaults",
+        "system_android_hardware_audio_common_ndk_shared",
+        "system_android_media_audio_common_types_ndk_shared",
+    ],
+    static_libs: [
+        "libaudioaidlcommon",
+    ],
+    vendor_available: false,
+    host_supported: true,
+}
+
+cc_defaults {
+    name: "libaudio_aidl_conversion_core_ndk-defaults",
+    srcs: [
+        "AidlConversionCore.cpp",
+    ],
+    header_libs: [
+        "libaudio_aidl_conversion_common_util_ndk",
+    ],
+    export_header_lib_headers: [
+        "libaudio_aidl_conversion_common_util_ndk",
+    ],
+    defaults: [
+        "audio_aidl_conversion_common_default",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+    ],
+    cflags: [
+        "-DBACKEND_NDK",
+    ],
+    min_sdk_version: "31", //AParcelableHolder has been introduced in 31
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_core_ndk",
+    defaults: [
+        "libaudio_aidl_conversion_core_ndk-defaults",
+        "latest_android_hardware_audio_common_ndk_shared",
+        "latest_android_hardware_audio_core_ndk_shared",
+        "latest_android_media_audio_common_types_ndk_shared",
+    ],
+    shared_libs: [
+        "libaudio_aidl_conversion_common_ndk",
+    ],
+    vendor: true,
+    host_supported: false,
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_core_ndk_system",
+    defaults: [
+        "libaudio_aidl_conversion_core_ndk-defaults",
+        "system_android_hardware_audio_common_ndk_shared",
+        "system_android_hardware_audio_core_ndk_shared",
+        "system_android_media_audio_common_types_ndk_shared",
+    ],
+    shared_libs: [
+        "libaudio_aidl_conversion_common_ndk_system",
+    ],
+    vendor_available: false,
+    host_supported: true,
+}
+
+cc_defaults {
+    name: "libaudio_aidl_conversion_effect_ndk-defaults",
+    host_supported: true,
+    srcs: [
+        "AidlConversionEffect.cpp",
+    ],
+    header_libs: [
+        "libaudio_aidl_conversion_common_util_ndk",
+    ],
+    export_header_lib_headers: [
+        "libaudio_aidl_conversion_common_util_ndk",
+    ],
+    defaults: [
+        "audio_aidl_conversion_common_default",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+    ],
+    cflags: [
+        "-DBACKEND_NDK",
+    ],
+    min_sdk_version: "31", //AParcelableHolder has been introduced in 31
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_effect_ndk",
+    defaults: [
+        "libaudio_aidl_conversion_effect_ndk-defaults",
+        "latest_android_hardware_audio_common_ndk_shared",
+        "latest_android_hardware_audio_effect_ndk_shared",
+        "latest_android_media_audio_common_types_ndk_shared",
+    ],
+    shared_libs: [
+        "libaudio_aidl_conversion_common_ndk",
+    ],
+    vendor: true,
+    host_supported: false,
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_effect_ndk_system",
+    defaults: [
+        "libaudio_aidl_conversion_effect_ndk-defaults",
+        "system_android_hardware_audio_common_ndk_shared",
+        "system_android_hardware_audio_effect_ndk_shared",
+        "system_android_media_audio_common_types_ndk_shared",
+    ],
+    shared_libs: [
+        "libaudio_aidl_conversion_common_ndk_system",
+    ],
+    vendor_available: false,
+    host_supported: true,
+}
+
+/**
+ * Conversions between the NDK and CPP backends for common types.
+ */
+cc_defaults {
+    name: "libaudio_aidl_conversion_common_ndk_cpp-defaults",
+    srcs: [
+        "AidlConversionNdkCpp.cpp",
+    ],
+    defaults: [
+        "audio_aidl_conversion_common_default",
+        "audio_aidl_conversion_common_default_cpp",
+        "audio_aidl_conversion_common_util_default",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+    ],
+    cflags: [
+        "-DBACKEND_CPP_NDK",
+    ],
+    min_sdk_version: "33", //AParcel_unmarshal has been introduced in 33
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_common_ndk_cpp",
+    defaults: [
+        "libaudio_aidl_conversion_common_ndk_cpp-defaults",
+        "latest_android_media_audio_common_types_cpp_export_shared",
+        "latest_android_media_audio_common_types_ndk_shared",
+    ],
+    vendor: true,
+    host_supported: false,
+}
+
+cc_library {
+    name: "libaudio_aidl_conversion_common_ndk_cpp_system",
+    defaults: [
+        "libaudio_aidl_conversion_common_ndk_cpp-defaults",
+        "system_android_media_audio_common_types_cpp_export_shared",
+        "system_android_media_audio_common_types_ndk_shared",
+    ],
+    vendor_available: false,
+    host_supported: true,
+}

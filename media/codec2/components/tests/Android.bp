@@ -1,0 +1,60 @@
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "frameworks_av_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    default_applicable_licenses: ["frameworks_av_license"],
+    default_team: "trendy_team_media_codec_framework",
+}
+
+cc_defaults {
+    name: "C2SoftCodecTest-defaults",
+    defaults: ["libcodec2-static-defaults"],
+    gtest: true,
+    host_supported: false,
+    srcs: [
+        "C2SoftCodecTest.cpp",
+    ],
+}
+
+cc_test {
+    name: "C2SoftMpeg4DecTest",
+    defaults: ["C2SoftCodecTest-defaults"],
+
+    static_libs: [
+        "libstagefright_m4vh263dec",
+        "libcodec2_soft_mpeg4dec",
+    ],
+
+    test_suites: [
+        "general-tests",
+    ],
+}
+
+cc_test {
+    name: "C2SoftAacDecTest",
+    defaults: ["libcodec2-static-defaults"],
+    gtest: true,
+    host_supported: false,
+    srcs: [
+        "C2SoftAacDecTest.cpp",
+    ],
+
+    include_dirs: [
+        "frameworks/av/media/codec2/components/aac",
+    ],
+
+    static_libs: [
+        "libcodec2_soft_aacdec",
+        "libFraunhoferAAC",
+    ],
+
+    sanitize: {
+        cfi: false,
+    },
+
+    test_suites: [
+        "general-tests",
+    ],
+}

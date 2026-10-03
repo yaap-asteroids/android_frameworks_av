@@ -1,0 +1,164 @@
+package {
+    default_team: "trendy_team_android_media_audio_framework",
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "frameworks_av_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-Apache-2.0
+    default_applicable_licenses: ["frameworks_av_license"],
+}
+
+cc_library_static {
+    name: "libaudiopolicy_tests_aidl_helper",
+    defaults: [
+        "system_android_media_audio_common_types_cpp_static",
+    ],
+    srcs: ["AudioAidlTestConfigs.cpp"],
+    export_include_dirs: ["."],
+    shared_libs: [
+        "audiopolicy-aidl-cpp",
+        "libaudioclient_aidl_conversion",
+    ],
+    header_libs: [
+        "libaudiopolicycommon",
+    ],
+}
+
+cc_test {
+    name: "audiopolicy_tests",
+
+    defaults: [
+        "aconfig_lib_cc_shared_link.defaults",
+        "system_android_media_audio_common_types_cpp_static",
+        "libaudioclient_client",
+    ],
+
+    include_dirs: [
+        "frameworks/av/services/audiopolicy",
+    ],
+
+    shared_libs: [
+        "audiopolicy-aidl-cpp",
+        "libaudioclient_aidl_conversion",
+        "libaudiofoundation_system",
+        "libaudiopolicy",
+        "libaudiopolicymanagerdefault",
+        "libbase",
+        "libbinder",
+        "libcutils",
+        "libhidlbase",
+        "liblog",
+        "libmedia_helper",
+        "libstagefright_foundation",
+        "libutils",
+        "libxml2",
+        "server_configurable_flags",
+    ],
+
+    static_libs: [
+        "libaudiopolicy_tests_aidl_helper",
+        "android.media.audiopolicy-aconfig-cc",
+        "audioclient-types-aidl-cpp",
+        "com.android.media.audio-aconfig-cc",
+        "com.android.media.audioserver-aconfig-cc",
+        "libaudio_aidl_conversion_common_cpp_system",
+        "libaudiopolicycomponents",
+        "libflagtest",
+        "libgmock",
+    ],
+
+    header_libs: [
+        "libaudiopolicycommon",
+        "libaudiopolicyengine_interface_headers",
+        "libaudiopolicymanager_interface_headers",
+    ],
+
+    srcs: [
+        "audiopolicymanager_tests.cpp",
+        "test_execution_tracer.cpp",
+    ],
+
+    data: [":audiopolicytest_configuration_files"],
+
+    test_suites: [
+        "automotive-tests",
+        "device-tests",
+    ],
+
+}
+
+cc_test {
+    name: "audio_health_tests",
+
+    defaults: [
+        "system_android_media_audio_common_types_cpp_shared",
+    ],
+
+    require_root: true,
+
+    static_libs: [
+        "com.android.media.audio-aconfig-cc",
+        "com.android.media.audioserver-aconfig-cc",
+    ],
+
+    shared_libs: [
+        "audioclient-types-aidl-cpp",
+        "libaconfig_storage_read_api_cc",
+        "libaudiobase",
+        "libaudioclient_aidl_conversion",
+        "libaudiofoundation_system",
+        "libaudiopolicycomponents",
+        "libaudiopolicymanagerdefault",
+        "libcutils",
+        "liblog",
+        "libmedia_helper",
+        "libshmemcompat",
+        "libshmemutil",
+        "libstagefright_foundation",
+        "libutils",
+        "libxml2",
+        "server_configurable_flags",
+    ],
+
+    header_libs: [
+        "libaudiopolicyengine_interface_headers",
+        "libaudiopolicymanager_interface_headers",
+    ],
+
+    srcs: ["audio_health_tests.cpp"],
+
+    test_suites: ["general-tests"],
+
+}
+
+cc_test {
+    name: "spatializer_tests",
+
+    defaults: [
+        "system_android_media_audio_common_types_cpp_shared",
+        "libaudiopolicyservice_dependencies",
+    ],
+
+    require_root: true,
+
+    shared_libs: [
+        "libaudiobase",
+        "libaudiofoundation_system",
+        "libcutils",
+        "liblog",
+    ],
+
+    static_libs: [
+        "libaudiopolicyservice",
+    ],
+
+    header_libs: [
+        "libaudiohal_headers_system",
+        "libaudiopolicyservice_headers",
+        "libmediametrics_headers",
+    ],
+
+    srcs: ["spatializer_tests.cpp"],
+
+    test_suites: ["device-tests"],
+}

@@ -1,0 +1,55 @@
+# Flags for the native audioserver
+#
+# Please add flags in alphabetical order.
+
+package: "com.android.media.audioserver"
+container: "system"
+
+# go/keep-sorted start block=yes newline_separated=yes by_regex=name:\s*"([^"]+)"
+flag {
+    name: "ambisonics_updownmix"
+    namespace: "media_audio"
+    description: "Supports use of Ambisonics audio tracks on mixer threads by enabling "
+        "up/downmixing for audio with Ambisonics channel masks."
+    bug: "508227775"
+}
+
+flag {
+    name: "capture_offloaded_audio"
+    namespace: "media_audio"
+    description: "Supports capturing audio which are playing in PCM offload or MMAP."
+    bug: "460856210"
+}
+
+flag {
+    name: "effect_chain_callback_improve"
+    namespace: "media_audio"
+    description: "Improve effect chain callback mutex logic."
+    bug: "342413767"
+}
+
+flag {
+    name: "enable_hotword_concurrent_recording"
+    namespace: "media_audio"
+    description:
+        "Permit HOTWORD recording regardless of concurrent recording activity, during "
+        "non-sensitive capture."
+    bug: "518719177"
+}
+
+flag {
+    name: "fix_input_sharing_logic"
+    namespace: "media_audio"
+    description:
+        "Fix the audio policy logic that decides to reuse or close "
+        "input streams when resources are exhausted"
+    bug: "338446410"
+}
+
+flag {
+    name: "remove_stream_suspend"
+    namespace: "media_audio"
+    description: "Remove the output stream suspend state and control mechanism"
+    bug: "409706525"
+}
+# go/keep-sorted end

@@ -1,0 +1,197 @@
+# Audio flags intended for general consumption (cross-cutting), but NOT included in framework.
+#
+# Please add flags in alphabetical order.
+
+package: "com.android.media.audio"
+container: "system"
+
+# go/keep-sorted start block=yes newline_separated=yes by_regex=name:\s*"([^"]+)"
+flag {
+    name: "absolute_volume_ramp_on_stream_switch"
+    namespace: "media_audio"
+    description: "Ramp up absolute volume when switching driving stream to prevent volume spikes"
+    bug: "531562712"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "alarm_min_volume_zero"
+    namespace: "media_audio"
+    description: "Support configuring alarm min vol to zero"
+    bug: "296884402"
+}
+
+flag {
+    name: "asha_ringer_vibrate_fix"
+    namespace: "media_audio"
+    description: "Fix ASHA ringtone in vibrate mode"
+    bug: "485085057"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "audio_service_routing_cache_shared_memory"
+    namespace: "media_audio"
+    description: "Use shared memory routing cache between audioserver and AudioService"
+    bug: "487025671"
+}
+
+flag {
+    name: "audio_stream_bt_sco_cleanup"
+    namespace: "media_audio"
+    description: "Remove any usages of AUDIO_STREAM_BLUETOOTH_SCO from the audioserver."
+    bug: "441152611"
+}
+
+flag {
+    name: "ble_hearing_aid_device_impl"
+    namespace: "media_audio"
+    description: "Use new BLE_HEARING_AID device type"
+    bug: "370812132"
+}
+
+flag {
+    name: "call_centralization_impl"
+    namespace: "media_audio"
+    description: "Flag for call centralization implementation"
+    bug: "523012877"
+}
+
+flag {
+    name: "camera_shutter_sound"
+    namespace: "media_audio"
+    description: "Manage camera sound depending on locale and sim"
+    bug: "440483480"
+}
+
+flag {
+    name: "check_route_in_get_audio_mix_port"
+    namespace: "media_audio"
+    description: "Checks routing in the API getAudioMixPort to respect"
+                 "connectivity between mix ports and device ports as"
+                 "indicated by getAudioRoutes."
+    bug: "367117623"
+}
+
+flag {
+    name: "disable_prescale_absolute_volume"
+    namespace: "media_audio"
+    description:
+        "Disable pre-scale absolute volume."
+    bug: "302553525"
+}
+
+flag {
+    name: "drop_ext_volume_on_mode_switch"
+    namespace: "media_audio"
+    description: "Drop external volume commands during audio mode switch to prevent volume jumps"
+    bug: "526820049"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "equal_sco_ha_vc_index_range"
+    namespace: "media_audio"
+    description:
+        "Introduce the same index range for voice calls over SCO and "
+        "hearing aids"
+    bug: "416418971"
+}
+
+flag {
+    name: "filter_call_on_listener_hint"
+    namespace: "media_audio"
+    description: "Filter call on listener hint"
+    bug: "413631827"
+    metadata {
+        purpose: PURPOSE_BUGFIX
+    }
+}
+
+flag {
+    name: "hardening_partial"
+    is_exported: true
+    namespace: "media_audio"
+    description: "Flag for partial enforcement of hardening"
+    bug: "376480814"
+}
+
+flag {
+    name: "hardening_strict"
+    is_exported: true
+    namespace: "media_audio"
+    description: "Flag for strict enforcement (deny access) of hardening"
+    bug: "376480814"
+}
+
+flag {
+    name: "mute_not_aliased_pc"
+    namespace: "media_audio"
+    description: "Ensure mute state is not aliased for platform PC"
+    bug: "503709940"
+}
+
+flag {
+    name: "optimize_bt_device_switch"
+    namespace: "media_audio"
+    description: "Optimize the Bluetooth active device switch sequence"
+    bug: "373867402"
+}
+
+flag {
+    name: "ring_my_car"
+    namespace: "media_audio"
+    description:
+        "Incoming ringtones will not be muted based on ringer mode when connected to a car"
+    bug: "319515324"
+}
+
+flag {
+    name: "ringer_mode_affects_alarm"
+    namespace: "media_audio"
+    description:
+        "Support a configuration where ringer mode affects alarm stream"
+    bug: "312456558"
+}
+
+flag {
+    name: "spatializer_upmix"
+    namespace: "media_audio"
+    description: "Enable spatializer upmix"
+    bug: "323985367"
+}
+
+flag {
+    name: "stereo_spatialization"
+    namespace: "media_audio"
+    description: "Enable stereo channel mask for spatialization."
+    bug: "303920722"
+}
+
+flag {
+    name: "sticky_mute_on_pc"
+    namespace: "media_audio"
+    description: "Disable automatic unmute on accessory plug or full-volume device connection on PC."
+    bug: "419559669"
+}
+
+flag {
+    name: "stream_assistant_not_aliased_to_music"
+    namespace: "media_audio"
+    description: "By default STREAM_ASSISTANT is not aliased to STREAM_MUSIC"
+    bug: "442485761"
+}
+
+flag {
+    name: "volume_refactoring"
+    namespace: "media_audio"
+    description: "Refactor the audio volume internal architecture logic"
+    bug: "324152869"
+}
+# go/keep-sorted end

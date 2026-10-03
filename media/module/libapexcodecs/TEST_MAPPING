@@ -1,0 +1,7 @@
+{
+  "presubmit": [
+    {
+      "name": "libcom.android.media.swcodec.apexcodecs-tests"
+    }
+  ]
+}
